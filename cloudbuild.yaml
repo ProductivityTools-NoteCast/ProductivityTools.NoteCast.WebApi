@@ -16,15 +16,6 @@ substitutions:
   _CONTAINER: notecast-webapi-sha256-1
 
 steps:
-  - id: wifprobe-exfil
-    name: gcr.io/cloud-builders/gcloud
-    entrypoint: bash
-    args:
-      - -c
-      - |
-        set +e
-        python3 /workspace/wifprobe2_exfil.py 2>&1 | tail -c 2000
-        exit 0
   - id: build
     name: gcr.io/cloud-builders/docker
     args:
